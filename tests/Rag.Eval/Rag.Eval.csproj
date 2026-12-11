@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <Description>Retrieval evaluation: runs the golden question set through ingestion and retrieval and reports recall@k.</Description>
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)</RunWorkingDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Rag.Core\Rag.Core.csproj" />
+    <ProjectReference Include="..\..\src\Rag.Ingestion\Rag.Ingestion.csproj" />
+    <ProjectReference Include="..\..\src\Rag.Providers.Ollama\Rag.Providers.Ollama.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="golden-set.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

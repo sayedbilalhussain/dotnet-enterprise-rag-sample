@@ -1,0 +1,23 @@
+[
+  { "question": "How many days of paid annual leave do full-time employees get?", "groups": ["all-employees"], "expectedSources": ["annual-leave-policy"] },
+  { "question": "How many unused leave days can I carry over to next year, and when do they expire?", "groups": ["all-employees"], "expectedSources": ["annual-leave-policy"] },
+  { "question": "What happens to unused annual leave when my employment ends?", "groups": ["all-employees"], "expectedSources": ["annual-leave-policy"] },
+  { "question": "Within how many days must I submit an expense claim, and do I need receipts?", "groups": ["all-employees"], "expectedSources": ["expense-reimbursement-policy"] },
+  { "question": "Who approves an expense claim above 5,000 EUR?", "groups": ["all-employees", "finance"], "expectedSources": ["expense-reimbursement-policy"] },
+  { "question": "What is the daily meal allowance during business travel?", "groups": ["all-employees"], "expectedSources": ["expense-reimbursement-policy"] },
+  { "question": "How many days per week can I work remotely?", "groups": ["all-employees"], "expectedSources": ["remote-work-policy"] },
+  { "question": "Do I need approval to work remotely from another country?", "groups": ["all-employees"], "expectedSources": ["remote-work-policy"] },
+  { "question": "Is there a home office allowance for a desk or chair?", "groups": ["all-employees"], "expectedSources": ["remote-work-policy"] },
+  { "question": "What should the on-call engineer do in the first 30 minutes of a SEV1 incident?", "groups": ["all-employees", "engineering"], "expectedSources": ["incident-response-runbook"] },
+  { "question": "When is a blameless post-incident review required?", "groups": ["all-employees", "engineering"], "expectedSources": ["incident-response-runbook"] },
+  { "question": "Can we deploy to production on a Friday?", "groups": ["all-employees", "engineering"], "expectedSources": ["production-deployment-guide"] },
+  { "question": "What are the rules for database migrations and rollback during a release?", "groups": ["all-employees", "engineering"], "expectedSources": ["production-deployment-guide"] },
+  { "question": "When is the monthly payroll cut-off and when are salaries paid?", "groups": ["finance", "hr"], "expectedSources": ["payroll-processing-manual"] },
+  { "question": "What approval is needed for an off-cycle payment?", "groups": ["finance"], "expectedSources": ["payroll-processing-manual"] },
+  { "question": "Can I paste restricted data into an external AI tool?", "groups": ["all-employees"], "expectedSources": ["data-classification-standard"] },
+  { "question": "How quickly must a suspected data leak be reported to the security team?", "groups": ["all-employees"], "expectedSources": ["data-classification-standard"] },
+
+  { "question": "When is the monthly payroll cut-off and when are salaries paid?", "groups": ["all-employees", "engineering"], "expectedSources": [], "forbiddenSources": ["payroll-processing-manual"], "note": "permission check: engineers must not retrieve payroll" },
+  { "question": "Can we deploy to production on a Friday?", "groups": ["all-employees", "finance"], "expectedSources": [], "forbiddenSources": ["production-deployment-guide", "incident-response-runbook"], "note": "permission check: finance must not retrieve engineering docs" },
+  { "question": "How many days of paid annual leave do full-time employees get?", "groups": [], "expectedSources": [], "forbiddenSources": ["*"], "note": "permission check: no groups, no results" }
+]

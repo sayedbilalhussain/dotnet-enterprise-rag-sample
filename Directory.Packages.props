@@ -22,7 +22,7 @@
   <ItemGroup Label="Transitive security pins">
     <!-- JwtBearer → Microsoft.IdentityModel.Tokens pulls 10.0.2, which has advisory GHSA-jhxf-6qff-p2jg.
          Referenced directly by Rag.Api; remove once the upstream dependency moves past it. -->
-    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup Label="Observability">
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />

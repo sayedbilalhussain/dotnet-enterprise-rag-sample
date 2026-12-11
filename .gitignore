@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+artifacts/
+TestResults/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Local vector index produced by Rag.Ingestion
+data/
+
+# Local secrets and overrides (never commit these)
+appsettings.Local.json
+*.env
+.env*

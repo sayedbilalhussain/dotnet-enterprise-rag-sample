@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Authors>Sayed Bilal Hussain Shah</Authors>
+    <Copyright>Copyright (c) 2026 Sayed Bilal Hussain Shah</Copyright>
+    <RepositoryUrl>https://github.com/sayedbilalhussain/dotnet-enterprise-rag-sample</RepositoryUrl>
+  </PropertyGroup>
+</Project>

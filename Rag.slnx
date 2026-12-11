@@ -6,4 +6,7 @@
     <Project Path="src/Rag.Providers.Azure/Rag.Providers.Azure.csproj" />
     <Project Path="src/Rag.Providers.Ollama/Rag.Providers.Ollama.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Rag.Core.Tests/Rag.Core.Tests.csproj" />
+  </Folder>
 </Solution>

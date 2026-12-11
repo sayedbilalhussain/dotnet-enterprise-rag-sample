@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-eval:
+    name: Build, test and evaluate (.NET 10, no cloud calls)
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Rag.slnx
+
+      - name: Build (warnings are errors)
+        run: dotnet build Rag.slnx --no-restore --configuration Release
+
+      - name: Unit and API tests
+        run: dotnet test --solution Rag.slnx --no-build --configuration Release
+
+      # Retrieval evaluation with the deterministic fake embedder: no models, no network.
+      # Fails the build if recall@5 drops below 0.8 or any permission check leaks a document.
+      - name: Retrieval eval (recall@k)
+        run: dotnet run --project tests/Rag.Eval --no-build --configuration Release -- --k 5 --threshold 0.8

@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Rag.Core/Rag.Core.csproj" />
+    <Project Path="src/Rag.Ingestion/Rag.Ingestion.csproj" />
     <Project Path="src/Rag.Providers.Azure/Rag.Providers.Azure.csproj" />
     <Project Path="src/Rag.Providers.Ollama/Rag.Providers.Ollama.csproj" />
   </Folder>

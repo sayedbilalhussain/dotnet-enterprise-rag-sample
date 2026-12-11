@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Rag.Core/Rag.Core.csproj" />
+    <Project Path="src/Rag.Providers.Ollama/Rag.Providers.Ollama.csproj" />
   </Folder>
 </Solution>
